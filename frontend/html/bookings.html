@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aai Baba Courier | Bookings</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">AB</div>
+
+            <div>
+                <h2>Aai Baba</h2>
+                <span>Courier</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-section">
+            <p>MAIN MENU</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="booking.html" class="menu-item">
+                <span class="menu-icon">＋</span>
+                <span>New Booking</span>
+            </a>
+
+            <a href="bookings.html" class="menu-item active">
+                <span class="menu-icon">▤</span>
+                <span>Bookings</span>
+            </a>
+
+            <a href="customers.html" class="menu-item">
+                <span class="menu-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="delivery_boys.html" class="menu-item">
+                <span class="menu-icon">♙</span>
+                <span>Delivery Boys</span>
+            </a>
+
+            <a href="pincode.html" class="menu-item">
+                <span class="menu-icon">⌖</span>
+                <span>Track Shipment</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button class="sidebar-logout" onclick="logout()">
+                ↪ &nbsp; Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <div class="main-wrapper">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="topbar-small">Management</p>
+
+                <h1>Bookings</h1>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn">
+                    🔔
+                </button>
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        A
+                    </div>
+
+                    <div>
+                        <strong id="adminName">
+                            Admin
+                        </strong>
+
+                        <small>
+                            Administrator
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+
+        <main class="page-container">
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="section-label">
+                        COURIER MANAGEMENT
+                    </p>
+
+                    <h1>
+                        All Bookings
+                    </h1>
+
+                    <span class="page-description">
+                        View and manage all courier bookings.
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="booking.html"
+                    class="primary-action"
+                >
+                    + New Booking
+                </a>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-panel">
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by tracking ID, receiver or mobile..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="Booked">
+                        Booked
+                    </option>
+
+                    <option value="In Transit">
+                        In Transit
+                    </option>
+
+                    <option value="Out for Delivery">
+                        Out for Delivery
+                    </option>
+
+                    <option value="Delivered">
+                        Delivered
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-container">
+
+                <div class="table-top">
+
+                    <div>
+
+                        <p class="section-label">
+                            RECORDS
+                        </p>
+
+                        <h2>
+                            Booking History
+                        </h2>
+
+                    </div>
+
+                    <span id="bookingCount">
+                        0 bookings
+                    </span>
+
+                </div>
+
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Booking ID
+                                </th>
+
+                                <th>
+                                    Tracking ID
+                                </th>
+
+                                <th>
+                                    Receiver
+                                </th>
+
+                                <th>
+                                    Mobile
+                                </th>
+
+                                <th>
+                                    Address
+                                </th>
+
+                                <th>
+                                    Charges
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="bookingsTableBody">
+
+                            <tr>
+
+                                <td colspan="8"
+                                    style="text-align:center; padding:30px;">
+                                    Loading bookings...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="../js/bookings.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aai Baba Courier - Delivery Boys</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h2>Aai Baba Courier</h2>
+
+        <div>
+            <a href="dashboard.html"
+               style="color:white; margin-right:15px;">
+                Dashboard
+            </a>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        <h1>Delivery Boy Management</h1>
+
+        <!-- ADD DELIVERY BOY -->
+        <div class="form-box">
+            <h2>Add Delivery Boy</h2>
+            <br>
+
+            <form id="deliveryBoyForm">
+
+                <div class="form-group">
+                    <label for="name">Delivery Boy Name</label>
+                    <input type="text" id="name"
+                           placeholder="Enter delivery boy name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="text" id="mobile"
+                           placeholder="Enter mobile number"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address"
+                              placeholder="Enter address"
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Add Delivery Boy
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+        </div>
+
+
+        <!-- DRIVER GPS TRACKING -->
+        <div class="form-box">
+
+            <h2>Live GPS Tracking</h2>
+            <p>
+                Delivery boy apni assigned booking ki GPS location
+                share kar sakta hai.
+            </p>
+
+            <br>
+
+            <div class="form-group">
+                <label for="bookingId">Booking ID</label>
+                <input type="number" id="bookingId"
+                       placeholder="Enter booking ID">
+            </div>
+
+            <div class="form-group">
+                <label for="deliveryBoyId">Delivery Boy ID</label>
+                <input type="number" id="deliveryBoyId"
+                       placeholder="Enter delivery boy ID">
+            </div>
+
+            <button type="button" class="btn"
+                    id="startGpsBtn"
+                    onclick="startGpsTracking()">
+                Start GPS Tracking
+            </button>
+
+            <button type="button" class="btn"
+                    id="stopGpsBtn"
+                    onclick="stopGpsTracking()"
+                    disabled>
+                Stop GPS Tracking
+            </button>
+
+            <p id="gpsMessage">
+                GPS tracking is stopped.
+            </p>
+
+            <p id="gpsCoordinates"></p>
+
+        </div>
+
+
+        <!-- DELIVERY BOY LIST -->
+        <div class="table-container">
+
+            <h2>Delivery Boy List</h2>
+            <br>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>Address</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="deliveryBoyTableBody">
+                    <!-- Data JavaScript se aayega -->
+                </tbody>
+            </table>
+
+        </div>
+
+    </main>
+
+    <!-- EXISTING JAVASCRIPT -->
+    <script src="../js/delivery_boys.js"></script>
+
+
+    <!-- GPS TRACKING JAVASCRIPT -->
+    <script>
+
+        let gpsWatchId = null;
+
+        async function sendLocation(position) {
+
+            const bookingId =
+                document.getElementById("bookingId").value;
+
+            const deliveryBoyId =
+                document.getElementById("deliveryBoyId").value;
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+            const accuracy = position.coords.accuracy;
+
+            document.getElementById("gpsCoordinates").innerText =
+                "Latitude: " + latitude +
+                " | Longitude: " + longitude;
+
+            try {
+
+                const response = await fetch(
+                    "http://127.0.0.1:5000/driver/location",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            booking_id: bookingId,
+                            delivery_boy_id: deliveryBoyId,
+                            latitude: latitude,
+                            longitude: longitude,
+                            accuracy: accuracy
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message);
+                }
+
+                document.getElementById("gpsMessage").innerText =
+                    "GPS location sent successfully!";
+
+            } catch (error) {
+
+                document.getElementById("gpsMessage").innerText =
+                    "Location sending failed: " + error.message;
+
+            }
+        }
+
+
+        function startGpsTracking() {
+
+            const bookingId =
+                document.getElementById("bookingId").value;
+
+            const deliveryBoyId =
+                document.getElementById("deliveryBoyId").value;
+
+            if (!bookingId || !deliveryBoyId) {
+
+                alert("Please enter Booking ID and Delivery Boy ID.");
+                return;
+
+            }
+
+            if (!navigator.geolocation) {
+
+                alert("GPS is not supported by this browser.");
+                return;
+
+            }
+
+            if (gpsWatchId !== null) {
+                return;
+            }
+
+            document.getElementById("gpsMessage").innerText =
+                "Getting your GPS location...";
+
+            gpsWatchId = navigator.geolocation.watchPosition(
+
+                sendLocation,
+
+                function(error) {
+
+                    document.getElementById("gpsMessage").innerText =
+                        "GPS Error: " + error.message;
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    maximumAge: 5000,
+                    timeout: 15000
+                }
+
+            );
+
+            document.getElementById("startGpsBtn").disabled = true;
+            document.getElementById("stopGpsBtn").disabled = false;
+
+        }
+
+
+        function stopGpsTracking() {
+
+            if (gpsWatchId !== null) {
+
+                navigator.geolocation.clearWatch(gpsWatchId);
+                gpsWatchId = null;
+
+            }
+
+            document.getElementById("startGpsBtn").disabled = false;
+            document.getElementById("stopGpsBtn").disabled = true;
+
+            document.getElementById("gpsMessage").innerText =
+                "GPS tracking stopped.";
+
+        }
+
+    </script>
+
+</body>
+</html>

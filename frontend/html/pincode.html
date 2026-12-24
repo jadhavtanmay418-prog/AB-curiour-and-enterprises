@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aai Baba Courier - Track Shipment</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <h2>Aai Baba Courier</h2>
+
+        <div>
+
+            <a
+                href="dashboard.html"
+                style="color:white; margin-right:15px;"
+            >
+                Dashboard
+            </a>
+
+            <button
+                class="logout-btn"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN -->
+
+    <main class="page-container">
+
+        <h1>Track Shipment</h1>
+
+
+        <div class="form-box">
+
+            <h2>Enter Tracking ID</h2>
+
+            <br>
+
+
+            <form id="trackForm">
+
+                <div class="form-group">
+
+                    <label for="trackingId">
+                        Tracking ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="trackingId"
+                        placeholder="Example: ABC12345"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn"
+                >
+                    Track Shipment
+                </button>
+
+            </form>
+
+
+            <p id="message"></p>
+
+
+            <!-- RESULT -->
+
+            <div
+                id="trackingResult"
+                style="margin-top:25px;"
+            >
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="../js/pincode.js"></script>
+
+</body>
+
+</html>

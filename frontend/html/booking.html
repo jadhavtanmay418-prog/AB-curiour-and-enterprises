@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Aai Baba Courier | New Booking</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                AB
+            </div>
+
+            <div>
+
+                <h2>Aai Baba</h2>
+
+                <span>Courier</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-section">
+            <p>MAIN MENU</p>
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+
+            <a
+                href="dashboard.html"
+                class="menu-item"
+            >
+
+                <span class="menu-icon">▦</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a
+                href="booking.html"
+                class="menu-item active"
+            >
+
+                <span class="menu-icon">＋</span>
+
+                <span>New Booking</span>
+
+            </a>
+
+
+            <a
+                href="bookings.html"
+                class="menu-item"
+            >
+
+                <span class="menu-icon">▤</span>
+
+                <span>Bookings</span>
+
+            </a>
+
+
+            <a
+                href="customers.html"
+                class="menu-item"
+            >
+
+                <span class="menu-icon">♙</span>
+
+                <span>Customers</span>
+
+            </a>
+
+
+            <a
+                href="delivery_boys.html"
+                class="menu-item"
+            >
+
+                <span class="menu-icon">♙</span>
+
+                <span>Delivery Boys</span>
+
+            </a>
+
+
+            <a
+                href="pincode.html"
+                class="menu-item"
+            >
+
+                <span class="menu-icon">⌖</span>
+
+                <span>Track Shipment</span>
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button
+                class="sidebar-logout"
+                onclick="logout()"
+            >
+
+                ↪ &nbsp; Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <div class="main-wrapper">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+
+            <div>
+
+                <p class="topbar-small">
+                    Courier Management
+                </p>
+
+                <h1>
+                    New Booking
+                </h1>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    class="notification-btn"
+                    title="Notifications"
+                >
+                    🔔
+                </button>
+
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong id="adminName">
+                            Admin
+                        </strong>
+
+                        <small>
+                            Administrator
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================
+             PAGE CONTENT
+        ========================== -->
+
+        <main class="page-container">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="section-label">
+                        CREATE SHIPMENT
+                    </p>
+
+                    <h1>
+                        Create New Booking
+                    </h1>
+
+                    <span class="page-description">
+                        Enter shipment details to create
+                        a new courier booking.
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="bookings.html"
+                    class="secondary-action"
+                >
+                    View Bookings
+                </a>
+
+            </div>
+
+
+
+            <!-- =========================
+                 BOOKING FORM
+            ========================== -->
+
+            <form
+                id="bookingForm"
+                class="booking-form"
+            >
+
+
+                <!-- CUSTOMER SECTION -->
+
+                <section class="form-box">
+
+
+                    <div class="form-section-header">
+
+                        <div class="form-section-number">
+                            01
+                        </div>
+
+                        <div>
+
+                            <p>
+                                CUSTOMER
+                            </p>
+
+                            <h2>
+                                Sender Details
+                            </h2>
+
+                            <span>
+                                Select the customer sending
+                                the parcel.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="customer_id">
+                                Customer
+                            </label>
+
+                            <select
+                                id="customer_id"
+                                name="customer_id"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Customer
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Customer ID
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customerDisplay"
+                                placeholder="Auto selected"
+                                readonly
+                            >
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- RECEIVER SECTION -->
+
+                <section class="form-box">
+
+
+                    <div class="form-section-header">
+
+                        <div class="form-section-number">
+                            02
+                        </div>
+
+                        <div>
+
+                            <p>
+                                RECEIVER
+                            </p>
+
+                            <h2>
+                                Delivery Details
+                            </h2>
+
+                            <span>
+                                Enter the receiver's
+                                information.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="receiver_name">
+                                Receiver Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="receiver_name"
+                                name="receiver_name"
+                                placeholder="Enter receiver name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="receiver_mobile">
+                                Receiver Mobile
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="receiver_mobile"
+                                name="receiver_mobile"
+                                placeholder="Enter mobile number"
+                                maxlength="10"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group form-full">
+
+                            <label for="delivery_address">
+                                Delivery Address
+                            </label>
+
+                            <textarea
+                                id="delivery_address"
+                                name="delivery_address"
+                                placeholder="Enter complete delivery address"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- PARCEL SECTION -->
+
+                <section class="form-box">
+
+
+                    <div class="form-section-header">
+
+                        <div class="form-section-number">
+                            03
+                        </div>
+
+                        <div>
+
+                            <p>
+                                PARCEL
+                            </p>
+
+                            <h2>
+                                Shipment Information
+                            </h2>
+
+                            <span>
+                                Add parcel details and
+                                delivery assignment.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group form-full">
+
+                            <label for="parcel_details">
+                                Parcel Details
+                            </label>
+
+                            <textarea
+                                id="parcel_details"
+                                name="parcel_details"
+                                placeholder="Example: Documents, clothes, electronics..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="charges">
+                                Courier Charges (₹)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="charges"
+                                name="charges"
+                                placeholder="Enter charges"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="delivery_boy_id">
+                                Delivery Boy
+                            </label>
+
+                            <select
+                                id="delivery_boy_id"
+                                name="delivery_boy_id"
+                            >
+
+                                <option value="">
+                                    Select Delivery Boy
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- TRACKING SECTION -->
+
+                <section class="form-box tracking-section">
+
+
+                    <div class="form-section-header">
+
+                        <div class="form-section-number">
+                            04
+                        </div>
+
+                        <div>
+
+                            <p>
+                                TRACKING
+                            </p>
+
+                            <h2>
+                                Shipment Tracking ID
+                            </h2>
+
+                            <span>
+                                Enter a unique tracking ID
+                                for this shipment.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="tracking-input-row">
+
+
+                        <div class="form-group">
+
+                            <label for="tracking_id">
+                                Tracking ID
+                            </label>
+
+                            <input
+                                type="text"
+                                id="tracking_id"
+                                name="tracking_id"
+                                placeholder="Example: ABC123456"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="generateTracking"
+                            class="tracking-generate-btn"
+                        >
+                            Generate ID
+                        </button>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- MESSAGE -->
+
+                <div
+                    id="bookingMessage"
+                    class="booking-message"
+                ></div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+                    <a
+                        href="dashboard.html"
+                        class="cancel-action"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="submit-booking-btn"
+                    >
+                        Create Booking →
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+        </main>
+
+    </div>
+
+
+
+    <script src="../js/booking.js"></script>
+
+</body>
+
+</html>
